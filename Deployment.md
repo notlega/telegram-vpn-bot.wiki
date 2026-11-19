@@ -69,7 +69,9 @@ bun run secrets
 ```
 
 The helper pipes each `.env` value into `wrangler secret put` and reports which
-names were skipped. > [!WARNING]
+names were skipped.
+
+> [!WARNING]
 > `.env` is git-ignored. never commit it.
 
 In CI or any non-interactive shell, export `CLOUDFLARE_API_TOKEN` instead of
