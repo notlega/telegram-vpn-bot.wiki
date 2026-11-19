@@ -1,14 +1,5 @@
 # Architecture
 
-## Contents
-
-- [request flow](#request-flow)
-- [provisioning lifecycle](#provisioning-lifecycle)
-- [kv schema](#kv-schema)
-- [credential generation](#credential-generation)
-- [security model](#security-model)
-- [failure modes](#failure-modes)
-
 ## Request flow
 
 ```mermaid

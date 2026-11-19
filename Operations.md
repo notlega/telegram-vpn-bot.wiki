@@ -1,14 +1,5 @@
 # Operations
 
-## Contents
-
-- [daily use](#daily-use)
-- [ip burned or blocked](#ip-burned--blocked-the-lifecycle)
-- [cost](#cost)
-- [troubleshooting](#troubleshooting)
-- [maintenance](#maintenance)
-- [limits](#limits)
-
 ## Daily use
 
 | Task            | Do this                  |
