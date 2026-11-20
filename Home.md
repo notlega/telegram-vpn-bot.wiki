@@ -8,12 +8,12 @@ API out, fresh credentials per server, no always-on process to babysit.
 
 | Command    | Action                                                                                                                                                       |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/create`  | Pick a region (Tokyo / Osaka / Singapore), bot creates a linode instance, waits for it to bootstrap Xray, then posts an importable `vless://` link + QR code |
-| `/pause`   | Power a server off but keep it: disk, ip and credentials stay, the link survives                                                                            |
-| `/resume`  | Boot a paused server again; the same `vless://` link keeps working                                                                                           |
-| `/destroy` | Destroy a tracked instance for good (two-step confirmation)                                                                                                  |
-| `/status`  | Tracked servers with age and live power state                                                                                                                |
-| `/id`      | Print your Telegram id (setup helper)                                                                                                                        |
+| `/create`  | pick a region (Tokyo / Osaka / Singapore), bot creates a linode instance, waits for it to bootstrap Xray, then posts an importable `vless://` link + QR code |
+| `/pause`   | power a server off but keep it: disk, ip and credentials stay, the link survives                                                                             |
+| `/resume`  | boot a paused server again; the same `vless://` link keeps working                                                                                           |
+| `/destroy` | destroy a tracked instance for good (two-step confirmation)                                                                                                  |
+| `/status`  | tracked servers with age and live power state                                                                                                                |
+| `/id`      | print your Telegram id (setup helper)                                                                                                                        |
 
 Commands are slash-only. the bot registers no text matchers, so plain chat text
 never reaches a handler.

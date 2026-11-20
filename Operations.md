@@ -2,14 +2,14 @@
 
 ## Daily use
 
-| Task            | Do this                  |
-| --------------- | ------------------------ |
-| New server      | `/create` → region       |
-| Pause a server  | `/pause` → pick          |
-| Resume a server | `/resume` → pick         |
-| Check fleet     | `/status`                |
+| Task            | Do this                     |
+| --------------- | --------------------------- |
+| New server      | `/create` → region          |
+| Pause a server  | `/pause` → pick             |
+| Resume a server | `/resume` → pick            |
+| Check fleet     | `/status`                   |
 | Remove a server | `/destroy` → pick → confirm |
-| See your TG id  | `/id`                    |
+| See your TG id  | `/id`                       |
 
 Provisioning takes roughly 2 minutes: instance boot (~30 s), `apt-get` + Xray
 download (~60 s), callback. The bot edits its status message when done.
@@ -37,12 +37,12 @@ client profiles are per-link, so add the new one and delete the old one.
 
 ## Cost
 
-| Item                                | Cost                          |
-| ----------------------------------- | ----------------------------- |
-| Cloudflare Workers + KV + cron      | $0 (free tier)                |
+| Item                                | Cost                           |
+| ----------------------------------- | ------------------------------ |
+| Cloudflare Workers + KV + cron      | $0 (free tier)                 |
 | linode `g6-nanode-1` (1 vCPU, 1 GB) | ≈ $5/month per existing server |
-| Paused instances                    | billed until destroyed        |
-| Destroyed instances                 | $0                            |
+| Paused instances                    | billed until destroyed         |
+| Destroyed instances                 | $0                             |
 
 The bot itself is free; every linode instance bills until it is destroyed.
 `/pause` stops the CPU but not the invoice. Destroy old instances promptly, and

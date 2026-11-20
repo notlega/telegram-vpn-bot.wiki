@@ -18,8 +18,8 @@ The worker has three HTTP routes:
 | Route            | Purpose                                                        |
 | ---------------- | -------------------------------------------------------------- |
 | `POST /telegram` | Telegram webhook, guarded by `X-Telegram-Bot-Api-Secret-Token` |
-| `GET /ready`     | Cloud-init completion callback (`token` + `ip` query params)   |
-| `GET /`          | Health check string                                            |
+| `GET /ready`     | cloud-init completion callback (`token` + `ip` query params)   |
+| `GET /`          | health check string                                            |
 
 Plus one scheduled handler, `reconcile`, bound to a two-minute cron trigger.
 
@@ -80,16 +80,16 @@ cache:images              -> image catalogue    (24 h ttl)
 
 `InstanceRecord`:
 
-| Field                                               | Meaning                                        |
-| --------------------------------------------------- | ---------------------------------------------- |
-| `id`                                                | linode instance id                             |
-| `region`, `regionLabel`                             | `jp-tyo-3` / Tokyo etc.                        |
-| `ip`                                                | reported by callback (or linode fallback)      |
+| Field                                               | Meaning                                           |
+| --------------------------------------------------- | ------------------------------------------------- |
+| `id`                                                | linode instance id                                |
+| `region`, `regionLabel`                             | `jp-tyo-3` / Tokyo etc.                           |
+| `ip`                                                | reported by callback (or linode fallback)         |
 | `state`                                             | `provisioning` \| `ready` \| `paused` \| `failed` |
-| `chatId`, `messageId`                               | where the status message lives                 |
-| `secret`                                            | one-time callback token                        |
-| `uuid`, `privateKey`, `publicKey`, `shortId`, `sni` | Xray credentials                               |
-| `createdAt`, `readyAt`, `error`                     | bookkeeping                                    |
+| `chatId`, `messageId`                               | where the status message lives                    |
+| `secret`                                            | one-time callback token                           |
+| `uuid`, `privateKey`, `publicKey`, `shortId`, `sni` | Xray credentials                                  |
+| `createdAt`, `readyAt`, `error`                     | bookkeeping                                       |
 
 The `secret` index exists so the callback can authenticate without exposing the
 instance id. It is written only while a record is provisioning and deleted on
@@ -145,10 +145,10 @@ is intentionally not remotely administrable by default.
 
 ## Failure modes
 
-| Symptom                           | Likely cause                                | Fix                                                   |
-| --------------------------------- | ------------------------------------------- | ----------------------------------------------------- |
-| linode 401/403 on `/create`       | api token scopes / account limit            | Re-issue token with read/write scopes                 |
-| 4xx "type not available"          | `TYPE` not offered in that region           | Change `TYPE` in `wrangler.toml`                      |
-| No callback, failure after 15 min | Bootstrap script aborted                    | linode lish console → view `/var/log/vpn-setup.log`   |
-| Link answers but no traffic       | REALITY SNI blocked or IP burned            | `/create` a new region, destroy old                   |
-| `webhook` returns 403             | `WEBHOOK_SECRET` mismatch with `setWebhook` | Re-run `scripts/set-webhook.ts` with the same secret  |
+| Symptom                           | Likely cause                                | Fix                                                  |
+| --------------------------------- | ------------------------------------------- | ---------------------------------------------------- |
+| linode 401/403 on `/create`       | api token scopes / account limit            | Re-issue token with read/write scopes                |
+| 4xx "type not available"          | `TYPE` not offered in that region           | Change `TYPE` in `wrangler.toml`                     |
+| No callback, failure after 15 min | Bootstrap script aborted                    | linode lish console → view `/var/log/vpn-setup.log`  |
+| Link answers but no traffic       | REALITY SNI blocked or IP burned            | `/create` a new region, destroy old                  |
+| `webhook` returns 403             | `WEBHOOK_SECRET` mismatch with `setWebhook` | Re-run `scripts/set-webhook.ts` with the same secret |
