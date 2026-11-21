@@ -41,19 +41,19 @@ Plus one scheduled handler, `reconcile`, bound to a two-minute cron trigger.
    reported IP, flips the state to `ready`, edits the original chat message with
    the `vless://` link and sends a QR PNG. the token index is deleted on that
    save, so the callback works once.
-5. **Pause, resume, cleanup.** `/pause` → `POST /v2/instances/<id>/shutdown`,
-   record flips to `paused`. `/resume` → `POST /v2/instances/<id>/boot`, record
-   flips back to `ready`. `/destroy` → confirmation →
+5. **Restart, cleanup.** `/restart` → `POST /v2/instances/<id>/reboot`, the
+   record stays `ready`. `/destroy` → confirmation →
    `DELETE /v2/instances/<id>`, every KV key for the record removed.
 
-### Pause and resume
+### Restart
 
-`/pause` powers the instance off but keeps its disk, ip and credentials, so the
-`vless://` link survives. `/resume` boots the same instance; the Xray unit is
-enabled at boot, so the tunnel returns without a second bootstrap.
+`/restart` reboots a running instance in place. The disk, ip and credentials are
+untouched, so the `vless://` link keeps working once Xray comes back through its
+enabled systemd unit.
 
-There is no free lunch: linode bills for a paused instance until it is
-destroyed. `/destroy` ends billing.
+There is no pause command. Linode bills a powered-off instance the same as a
+running one, so pausing saved nothing and only added a state to track. Only
+`/destroy` stops the invoice.
 
 ### Reconciliation fallbacks
 
@@ -80,16 +80,16 @@ cache:images              -> image catalogue    (24 h ttl)
 
 `InstanceRecord`:
 
-| Field                                               | Meaning                                           |
-| --------------------------------------------------- | ------------------------------------------------- |
-| `id`                                                | linode instance id                                |
-| `region`, `regionLabel`                             | `jp-tyo-3` / Tokyo etc.                           |
-| `ip`                                                | reported by callback (or linode fallback)         |
-| `state`                                             | `provisioning` \| `ready` \| `paused` \| `failed` |
-| `chatId`, `messageId`                               | where the status message lives                    |
-| `secret`                                            | one-time callback token                           |
-| `uuid`, `privateKey`, `publicKey`, `shortId`, `sni` | Xray credentials                                  |
-| `createdAt`, `readyAt`, `error`                     | bookkeeping                                       |
+| Field                                               | Meaning                                   |
+| --------------------------------------------------- | ----------------------------------------- |
+| `id`                                                | linode instance id                        |
+| `region`, `regionLabel`                             | `jp-tyo-3` / Tokyo etc.                   |
+| `ip`                                                | reported by callback (or linode fallback) |
+| `state`                                             | `provisioning` \| `ready` \| `failed`     |
+| `chatId`, `messageId`                               | where the status message lives            |
+| `secret`                                            | one-time callback token                   |
+| `uuid`, `privateKey`, `publicKey`, `shortId`, `sni` | Xray credentials                          |
+| `createdAt`, `readyAt`, `error`                     | bookkeeping                               |
 
 The `secret` index exists so the callback can authenticate without exposing the
 instance id. It is written only while a record is provisioning and deleted on
@@ -141,7 +141,7 @@ is intentionally not remotely administrable by default.
   the KV index entry disappears as soon as the record leaves `provisioning`.
 - Destroy asks for inline confirmation. There is no `/destroy all` shortcut.
 - A `vless://` link is a bearer credential: whoever holds it can use the proxy.
-  `/pause` keeps that link valid.
+  `/restart` keeps that link valid.
 
 ## Failure modes
 

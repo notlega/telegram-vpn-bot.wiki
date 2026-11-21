@@ -2,14 +2,13 @@
 
 ## Daily use
 
-| Task            | Do this                     |
-| --------------- | --------------------------- |
-| New server      | `/create` → region          |
-| Pause a server  | `/pause` → pick             |
-| Resume a server | `/resume` → pick            |
-| Check fleet     | `/status`                   |
-| Remove a server | `/destroy` → pick → confirm |
-| See your TG id  | `/id`                       |
+| Task             | Do this                     |
+| ---------------- | --------------------------- |
+| New server       | `/create` → region          |
+| Restart a server | `/restart` → pick           |
+| Check fleet      | `/status`                   |
+| Remove a server  | `/destroy` → pick → confirm |
+| See your TG id   | `/id`                       |
 
 Provisioning takes roughly 2 minutes: instance boot (~30 s), `apt-get` + Xray
 download (~60 s), callback. The bot edits its status message when done.
@@ -41,12 +40,13 @@ client profiles are per-link, so add the new one and delete the old one.
 | ----------------------------------- | ------------------------------ |
 | Cloudflare Workers + KV + cron      | $0 (free tier)                 |
 | linode `g6-nanode-1` (1 vCPU, 1 GB) | ≈ $5/month per existing server |
-| Paused instances                    | billed until destroyed         |
 | Destroyed instances                 | $0                             |
 
 The bot itself is free; every linode instance bills until it is destroyed.
-`/pause` stops the CPU but not the invoice. Destroy old instances promptly, and
-use `/status` as the inventory.
+There is no pause command because linode bills a powered-off instance the same
+as a running one, so `/restart` is the only lifecycle control besides
+`/destroy`. Destroy old instances promptly, and use `/status` as the
+inventory.
 
 ## Troubleshooting
 
@@ -58,7 +58,7 @@ use `/status` as the inventory.
 | No link after 3 min                    | `/status` state                                               | Wait for the 8-minute cron fallback                              |
 | Failed after 15 min                    | linode lish console → `/var/log/vpn-setup.log`                | Look for `apt-get` or `curl` failures (transient mirror/network) |
 | Link imported, no traffic              | Client log, then `curl -x http://127.0.0.1:10808 ifconfig.me` | If empty, likely blocked IP → `/create` new server               |
-| Resume says boot failed                | linode console, instance still exists?                        | `/status`, then `/destroy` a vanished record                     |
+| Restart says reboot failed             | linode console, instance still exists?                        | `/status`, then `/destroy` a vanished record                     |
 | Bot silent                             | `bunx wrangler tail`                                          | Webhook secret mismatch → re-run `bun run set-webhook`           |
 | Webhook 403                            | `WEBHOOK_SECRET` vs Telegram registration                     | Re-register with the same secret                                 |
 | Slow throughput                        | `mtr -T -P 443 -n -r -c 5 <server ip>`                        | routes are congestion-prone; try another region                  |
@@ -96,4 +96,4 @@ cat /var/log/vpn-setup.log
 - No SSH provisioning path; if cloud-init is unavailable the bootstrap cannot
   run (see `IMAGE` note in [Deployment](Deployment))
 - One region per instance; there is no load balancing
-- A paused instance keeps billing, and its link stays valid
+- No pause that saves money: an instance bills until `/destroy`

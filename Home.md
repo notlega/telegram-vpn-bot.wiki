@@ -1,6 +1,6 @@
 # telegram-vpn-bot
 
-Serverless Telegram bot that provisions, pauses and destroys **VLESS + REALITY**
+Serverless Telegram bot that provisions, reboots and destroys **VLESS + REALITY**
 proxy servers on Linode. Runs entirely on Cloudflare Workers: webhook in, Linode
 API out, fresh credentials per server, no always-on process to babysit.
 
@@ -9,8 +9,7 @@ API out, fresh credentials per server, no always-on process to babysit.
 | Command    | Action                                                                                                                                                       |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/create`  | pick a region (Tokyo / Osaka / Singapore), bot creates a linode instance, waits for it to bootstrap Xray, then posts an importable `vless://` link + QR code |
-| `/pause`   | power a server off but keep it: disk, ip and credentials stay, the link survives                                                                             |
-| `/resume`  | boot a paused server again; the same `vless://` link keeps working                                                                                           |
+| `/restart` | reboot a server: disk, ip and credentials stay, the same `vless://` link keeps working                                                                       |
 | `/destroy` | destroy a tracked instance for good (two-step confirmation)                                                                                                  |
 | `/status`  | tracked servers with age and live power state                                                                                                                |
 | `/id`      | print your Telegram id (setup helper)                                                                                                                        |

@@ -110,7 +110,7 @@ bun run set-webhook -- <workers-url>
 ```
 
 Expected: `webhook set: ... (secret token enabled)` and a `command menu set:`
-line listing `/create`, `/resume`, `/pause`, `/destroy`, `/status`, `/id`.
+line listing `/create`, `/restart`, `/destroy`, `/status`, `/id`.
 
 ## 8. Verification checklist
 
@@ -121,7 +121,7 @@ line listing `/create`, `/resume`, `/pause`, `/destroy`, `/status`, `/id`.
 5. Import the link in a client (see [Clients](Clients)) and load `ifconfig.me`. It
    must show the new server IP
 6. Bot `/status` → shows `ready`
-7. Bot `/pause` → status shows `paused`, `/resume` → link works again
+7. Bot `/restart` → server reboots, the same link works again
 8. Bot `/destroy` → confirm → instance disappears from the linode console
 
 If step 4 fails, open the instance in the linode lish console and read
@@ -170,5 +170,5 @@ wrangler delete --name <old-worker>
 ```
 
 Destroy all linode instances first with `/destroy`; deleting the worker leaves
-any existing instance billing silently. `/pause` is not enough — a paused
-instance still costs money.
+any existing instance billing silently. `/restart` does not stop billing either.
+Only `/destroy` does.
